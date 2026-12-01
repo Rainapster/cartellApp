@@ -126,7 +126,7 @@ import html2pdf from 'html2pdf.js';
   max-width: 800px;         /* larghezza massima */
   background: #ffffff;      /* sfondo bianco */
   border-radius: 0.5rem;    /* angoli arrotondati */
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   color: #333;
   /* questo padding verrà catturato anche in html2canvas */
 }
@@ -152,7 +152,7 @@ import html2pdf from 'html2pdf.js';
 
 /* Totale in evidenza */
 .preventivo-card h4 {
-  color: #0d6efd;  /* primary di Bootstrap */
+  color: var(--accent);  /* primary di Bootstrap */
 }
 input{
   border:1px solid

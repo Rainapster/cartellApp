@@ -1,5 +1,99 @@
+/* ============================================================
+   CartellApp — Design system (stile sobrio / professionale)
+   I token qui sotto sono usati da tutti i componenti.
+   ============================================================ */
+:root {
+  /* colori */
+  --bg: #f6f7f9;            /* sfondo app */
+  --surface: #ffffff;       /* card */
+  --surface-2: #f8fafc;     /* superfici tenui (righe, box) */
+  --text: #1a2230;          /* testo principale */
+  --text-soft: #5b6472;     /* testo secondario */
+  --border: #e4e7ec;        /* bordi */
+  --accent: #2563eb;        /* azione principale */
+  --accent-strong: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --success: #15803d;
+  --success-soft: #eaf5ee;
+  --danger: #dc2626;
+  --danger-strong: #b91c1c;
+  --danger-soft: #fdecec;
+  --warning: #b45309;
+  --warning-soft: #fff4e2;
+
+  /* forma e profondità */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.08);
+
+  /* spaziatura */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+}
+
 html, body {
   height: 100%;
   margin: 0;
   padding: 0;
 }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11';
+}
+
+/* Titoli: più contenuti e meno "gridati" */
+h1, h2, h3, h4 {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 var(--sp-4);
+}
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+
+/* Cifre incolonnate negli importi/tabelle */
+table, .num, .importo, .kpi-value, .barra-importo {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Controlli di base ---- */
+input, select, textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+}
+input::placeholder, textarea::placeholder { color: #9aa2ad; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Reset bottoni + focus accessibile */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a { color: var(--accent); }

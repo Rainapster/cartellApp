@@ -61,7 +61,7 @@ interface BackupVista {
     height:auto;
   }
   .secondary{
-    background:#6c757d;
+    background:var(--text-soft);
   }
   .backup-list{
     margin-top: 0.75rem;
@@ -81,7 +81,7 @@ interface BackupVista {
     flex-direction:column;
   }
   .backup-info small{
-    color:#6c757d;
+    color:var(--text-soft);
   }
   `,
 })

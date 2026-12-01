@@ -33,7 +33,33 @@ import { Cartella } from '../models/cartella.model';
     </div>
 
     <div *ngFor="let cartella of cartellePagina" class="container-cartelle">
-      <div class="container-form">
+      <div class="container-form" [class.aperta]="isAperta(cartella)">
+        <button
+          type="button"
+          class="cartella-header"
+          (click)="toggle(cartella)"
+          [attr.aria-expanded]="isAperta(cartella)"
+        >
+          <span class="intest-nome">
+            <span class="punto-dirty" *ngIf="isDirty(cartella)" title="Modifiche non salvate"></span>
+            {{ (cartella.nome || cartella.cognome) ? (cartella.nome + ' ' + cartella.cognome) : 'Nuova scheda' }}
+          </span>
+          <span class="intest-via">{{ via(cartella) }}</span>
+          <span class="intest-importo">
+            <ng-container *ngIf="cartella._id">
+              <ng-container *ngIf="isPreventivi">{{ srv.calculateTotal(cartella) | currency }}</ng-container>
+              <ng-container *ngIf="!isPreventivi">
+                <span *ngIf="srv.calculateTotal(cartella) > 0" class="deve"
+                  >Deve {{ srv.calculateTotal(cartella) | currency }}</span
+                >
+                <span *ngIf="srv.calculateTotal(cartella) <= 0" class="saldato">Saldato</span>
+              </ng-container>
+            </ng-container>
+          </span>
+          <span class="chevron" [class.giu]="isAperta(cartella)">▾</span>
+        </button>
+
+        <div class="cartella-body" *ngIf="isAperta(cartella)">
         <label for="nome">Nome</label>
         <input type="text" name="nome" id="nome" [(ngModel)]="cartella.nome" />
 
@@ -113,6 +139,7 @@ import { Cartella } from '../models/cartella.model';
             {{ isPreventivi ? 'Cancella Preventivo' : 'Cancella Cartella' }}
           </button>
         </div>
+        </div>
       </div>
     </div>
 
@@ -133,25 +160,82 @@ import { Cartella } from '../models/cartella.model';
 
 /* Card bianca con ombra e bordi arrotondati */
 .container-form {
-  background-color: #ffffff;
-  border-radius: 0.75rem;
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
-  padding: 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 0;
   width: 100%;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
 }
 
 /* Effetto hover leggero sulla card */
 .container-form:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-md);
+}
+.container-form.aperta { box-shadow: var(--shadow-md); }
+
+/* Intestazione cliccabile (scheda chiusa) */
+.container-form .cartella-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0.9rem 1.25rem;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+.container-form .cartella-header:hover { background: var(--surface-2); }
+.intest-nome {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.intest-via {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.intest-importo { font-weight: 600; white-space: nowrap; }
+.intest-importo .deve { color: var(--danger); }
+.intest-importo .saldato { color: var(--success); }
+.punto-dirty {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.chevron {
+  color: var(--text-soft);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.chevron.giu { transform: rotate(180deg); }
+
+/* Corpo della scheda (aperto) */
+.cartella-body {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--border);
 }
 
 /* Stile uniforme per tutti gli input */
 .container-form input,
 .container-form select {
-  border: 1px solid #ced4da;
-  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 0.5rem 0.75rem;
   margin-bottom: 1rem;
   width: 100%;
@@ -162,17 +246,17 @@ import { Cartella } from '../models/cartella.model';
 .container-form input:focus,
 .container-form select:focus {
   outline: none;
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 /* Stile uniforme per i pulsanti all’interno delle card */
 .container-form button {
   margin-bottom: 1rem;
-  background-color: #0d6efd;
+  background-color: var(--accent);
   color: #fff;
   border: none;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-sm);
   padding: 0.5rem 1rem;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -180,7 +264,7 @@ import { Cartella } from '../models/cartella.model';
 
 /* Hover sui pulsanti */
 .container-form button:hover {
-  background-color: #0b5ed7;
+  background-color: var(--accent-strong);
 }
 
 /* Allinea le label in verticale e dà un po’ di spazio */
@@ -188,7 +272,7 @@ import { Cartella } from '../models/cartella.model';
   font-weight: 500;
   margin-bottom: 0.25rem;
   display: block;
-  color: #495057;
+  color: var(--text-soft);
 }
 
 /* Spaziatura tra i gruppi di campi merce/rata */
@@ -196,9 +280,9 @@ import { Cartella } from '../models/cartella.model';
 .field-rata {
   margin-bottom: 1.5rem;
   padding: 1rem;
-  background-color: #f8f9fa;
-  border-left: 4px solid #0d6efd;
-  border-radius: 0.375rem;
+  background-color: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -207,7 +291,7 @@ import { Cartella } from '../models/cartella.model';
 /* Messaggio “Pagato” in evidenza */
 .container-form p[style] {
   font-weight: bold;
-  color: #198754; /* verde “success” */
+  color: var(--success); /* verde “success” */
   text-align: center;
 }
 
@@ -223,41 +307,37 @@ import { Cartella } from '../models/cartella.model';
 .search-box input {
   flex: 1;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #ced4da;
-  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 }
 
 .search-box button {
-  background-color: #0d6efd;
+  background-color: var(--accent);
   color: #fff;
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .search-box button:hover {
-  background-color: #0b5ed7;
+  background-color: var(--accent-strong);
 }
-
-
-
-
 
 
 #save{
-  background-color:  #198754;
+  background-color:  var(--success);
   transition: background-color 0.2s ease
 }
 #save:hover{
-  background-color:rgb(23, 122, 76);
+  background-color:#126b31;
 }
 #save.dirty{
-  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.6);
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.45);
 }
 .badge-non-salvato{
-  color: #996500;
+  color: var(--warning);
   font-weight: 600;
   font-size: 0.85rem;
   margin: 0 0 0.25rem;
@@ -265,32 +345,32 @@ import { Cartella } from '../models/cartella.model';
 .avviso-non-salvato{
   max-width: 800px;
   margin: 0 auto 1rem;
-  background: #fff3cd;
-  border: 1px solid #ffe69c;
-  color: #664d03;
-  border-radius: 0.375rem;
+  background: var(--warning-soft);
+  border: 1px solid #f3d6a6;
+  color: #7a4e09;
+  border-radius: var(--radius-sm);
   padding: 0.6rem 0.9rem;
 }
 .container-form button.remove{
-  background-color:  rgb(196, 46, 41)
+  background-color:  var(--danger)
 ;
   transition: background-color 0.2s ease
 }
 .container-form button.remove:hover{
-  background-color:#842029;
+  background-color:var(--danger-strong);
 }
 #addClientButton {
-  background-color: #198754;
+  background-color: var(--success);
   color: #fff;
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 #addClientButton:hover {
-  background-color: rgb(23, 122, 76);
+  background-color: #126b31;
 }
 
 .paginazione {
@@ -301,15 +381,15 @@ import { Cartella } from '../models/cartella.model';
   margin: 2rem auto;
 }
 .paginazione button {
-  background-color: #0d6efd;
+  background-color: var(--accent);
   color: #fff;
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 .paginazione button:disabled {
-  background-color: #adb5bd;
+  background-color: #c3c8d0;
   cursor: not-allowed;
 }
 
@@ -329,6 +409,24 @@ export class CartellaComponent implements OnInit {
   // Istantanea di ogni cartella com'era nel file: serve a capire cosa è stato
   // modificato e non ancora salvato (confronto per _id)
   private baseline = new Map<string, string>();
+
+  // Schede attualmente aperte (a fisarmonica); di default sono tutte chiuse
+  private aperte = new Set<Cartella>();
+
+  isAperta(cartella: Cartella): boolean {
+    return this.aperte.has(cartella);
+  }
+  toggle(cartella: Cartella): void {
+    if (this.aperte.has(cartella)) this.aperte.delete(cartella);
+    else this.aperte.add(cartella);
+  }
+
+  // Indirizzo in forma compatta per l'intestazione chiusa
+  via(cartella: Cartella): string {
+    return [cartella.tipoVia, cartella.nomeVia, cartella.numeroVia]
+      .filter((p) => p !== undefined && p !== null && String(p).trim() !== '' && String(p) !== '0')
+      .join(' ');
+  }
 
   ngOnInit(): void {
     this.aggiornaBaseline();
@@ -412,7 +510,8 @@ export class CartellaComponent implements OnInit {
   }
 
   aggiungiCliente() {
-    this.srv.addNewClient(this.isPreventivi);
+    const nuovo = this.srv.addNewClient(this.isPreventivi);
+    this.aperte.add(nuovo); // la scheda nuova si apre subito, pronta da compilare
     this.cartelleTrovate = []; // torna alla lista completa, dove c'è il nuovo cliente
     this.vaiAPagina(this.totalePagine); // il nuovo cliente è in fondo, quindi sull'ultima pagina
   }

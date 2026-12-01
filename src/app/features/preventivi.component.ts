@@ -12,11 +12,11 @@ import { CartellaComponent } from './cartella.component';
   `,
   styles: `
 .title {
-  font-size: 2.5rem;
-  font-weight: bold;
+  font-size: 1.9rem;
+  font-weight: 600;
   text-align: center;
-  color: #0d6efd;
-  margin-bottom: 1rem;
+  color: var(--text);
+  margin: 2rem 0 1rem;
 }
 
 .cartella-container {

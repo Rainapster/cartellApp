@@ -155,14 +155,14 @@ import { CommonModule } from '@angular/common';
     .spese-container {
       margin: 2rem auto;
       padding: 1rem;
-      background-color: #f8f9fa;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      background-color: var(--surface-2);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
     }
 
     .spese-container h1 {
       text-align: center;
-      color: #0d6efd;
+      color: var(--text);
       margin-bottom: 2rem;
     }
 
@@ -175,13 +175,13 @@ import { CommonModule } from '@angular/common';
 
     form label {
       font-weight: bold;
-      color: #495057;
+      color: var(--text-soft);
     }
 
     form input,
     form select {
       padding: 0.5rem;
-      border: 1px solid #ced4da;
+      border: 1px solid var(--border);
       border-radius: 4px;
       font-size: 1rem;
       width: 100%;
@@ -190,12 +190,12 @@ import { CommonModule } from '@angular/common';
     form input:focus,
     form select:focus {
       outline: none;
-      border-color: #0d6efd;
-      box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     form button {
-      background-color: #198754;
+      background-color: var(--success);
       color: #fff;
       border: none;
       padding: 0.75rem 1.5rem;
@@ -206,7 +206,7 @@ import { CommonModule } from '@angular/common';
     }
 
     form button:hover {
-      background-color: #157347;
+      background-color: #126b31;
     }
 
     .table-container {
@@ -218,7 +218,7 @@ import { CommonModule } from '@angular/common';
       border-collapse: separate;
       border-spacing: 0;
       background: #fff;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       font-family: Arial, sans-serif;
       font-size: 0.95rem;
@@ -227,12 +227,12 @@ import { CommonModule } from '@angular/common';
     .table-container thead th {
       position: sticky;
       top: 0;
-      background: #0d6efd;
+      background: var(--accent);
       color: #fff;
       padding: 0.75rem 1rem;
       text-align: left;
       font-weight: 600;
-      border-bottom: 2px solid #084298;
+      border-bottom: 2px solid var(--accent-strong);
     }
 
     .table-container tbody td {
@@ -242,7 +242,7 @@ import { CommonModule } from '@angular/common';
     }
 
     .table-container tbody tr:nth-child(even) {
-      background-color: #f8f9fa;
+      background-color: var(--surface-2);
     }
 
     .table-container tbody tr:hover {
@@ -264,34 +264,34 @@ import { CommonModule } from '@angular/common';
 
     /* Stile per il pulsante "Modifica" */
     .table-container tbody td button:first-child {
-      background-color: #198754;
+      background-color: var(--success);
       color: #ffffff;
     }
 
     .table-container tbody td button:first-child:hover {
-      background-color: #157347; 
+      background-color: #126b31; 
     }
 
     /* Stile per il pulsante "Elimina" */
     .table-container tbody td button:last-child {
-      background-color: #dc3545; 
+      background-color: var(--danger); 
       color: #ffffff;
     }
 
     .table-container tbody td button:last-child:hover {
-      background-color: #bb2d3b; 
+      background-color: var(--danger-strong); 
     }
     .riepilogo-container {
   margin-top: 2rem;
   padding: 1rem;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: var(--surface-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .riepilogo-container h2 {
   text-align: center;
-  color: #0d6efd;
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 
@@ -299,7 +299,7 @@ import { CommonModule } from '@angular/common';
   width: 100%;
   border-collapse: collapse;
   background: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -311,13 +311,13 @@ import { CommonModule } from '@angular/common';
 }
 
 .riepilogo-container th {
-  background-color: #0d6efd;
+  background-color: var(--accent);
   color: #fff;
   font-weight: bold;
 }
 
 .riepilogo-container tr:nth-child(even) {
-  background-color: #f8f9fa;
+  background-color: var(--surface-2);
 }
 
 .riepilogo-container tr:hover {

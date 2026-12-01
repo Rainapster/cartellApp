@@ -127,7 +127,7 @@ const MESI = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ot
   `,
   styles: `
   .riepilogo-container { max-width: 800px; margin: 2rem auto; padding: 1rem; }
-  h1 { text-align: center; color: #0d6efd; margin-bottom: 1.5rem; }
+  h1 { text-align: center; color: var(--text); margin-bottom: 1.5rem; }
 
   .filtro {
     display: flex;
@@ -137,10 +137,10 @@ const MESI = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ot
     margin-bottom: 1.5rem;
     flex-wrap: wrap;
   }
-  .filtro label { font-weight: 500; color: #495057; }
+  .filtro label { font-weight: 500; color: var(--text-soft); }
   .filtro select {
-    border: 1px solid #ced4da;
-    border-radius: 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     padding: 0.4rem 0.6rem;
   }
 
@@ -154,33 +154,33 @@ const MESI = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ot
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    background-color: #f8f9fa;
-    border-radius: 8px;
+    background-color: var(--surface-2);
+    border-radius: var(--radius-sm);
     padding: 1rem 1.25rem;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-sm);
   }
-  .kpi.evidenza { border-left: 4px solid #0d6efd; }
-  .kpi-label { color: #495057; font-size: 0.95rem; }
-  .kpi-value { font-size: 1.5rem; font-weight: bold; color: #198754; }
-  .kpi-value.spesa { color: #c42e29; }
-  .kpi-value.ok { color: #198754; }
-  .kpi-value.attesa { color: #0d6efd; }
-  .kpi small { color: #6c757d; font-size: 0.8rem; }
+  .kpi.evidenza { border-left: 4px solid var(--accent); }
+  .kpi-label { color: var(--text-soft); font-size: 0.95rem; }
+  .kpi-value { font-size: 1.5rem; font-weight: bold; color: var(--success); }
+  .kpi-value.spesa { color: var(--danger); }
+  .kpi-value.ok { color: var(--success); }
+  .kpi-value.attesa { color: var(--accent); }
+  .kpi small { color: var(--text-soft); font-size: 0.8rem; }
 
   .card-grafico, .card-spese {
-    background-color: #f8f9fa;
-    border-radius: 8px;
+    background-color: var(--surface-2);
+    border-radius: var(--radius-sm);
     padding: 1.25rem 1.5rem;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-sm);
     margin-bottom: 1.5rem;
   }
   .grafico-testa { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-  .card-grafico h3, .card-spese h3 { color: #495057; }
-  .card-spese h3 small { color: #6c757d; font-weight: normal; font-size: 0.85rem; }
-  .legenda { display: flex; gap: 1rem; font-size: 0.85rem; color: #495057; }
+  .card-grafico h3, .card-spese h3 { color: var(--text-soft); }
+  .card-spese h3 small { color: var(--text-soft); font-weight: normal; font-size: 0.85rem; }
+  .legenda { display: flex; gap: 1rem; font-size: 0.85rem; color: var(--text-soft); }
   .legenda .box { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 0.25rem; }
-  .box.inc { background: #198754; }
-  .box.sp { background: #c42e29; }
+  .box.inc { background: var(--success); }
+  .box.sp { background: var(--danger); }
 
   .grafico {
     display: flex;
@@ -194,16 +194,16 @@ const MESI = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ot
   .gruppo { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 34px; flex: 1; }
   .colonne { display: flex; align-items: flex-end; gap: 2px; height: 150px; width: 100%; justify-content: center; }
   .col { width: 45%; min-height: 2px; border-radius: 3px 3px 0 0; }
-  .col.inc { background: #198754; }
-  .col.sp { background: #c42e29; }
-  .etichetta { font-size: 0.75rem; color: #6c757d; white-space: nowrap; }
+  .col.inc { background: var(--success); }
+  .col.sp { background: var(--danger); }
+  .etichetta { font-size: 0.75rem; color: var(--text-soft); white-space: nowrap; }
 
-  .vuoto { color: #6c757d; }
+  .vuoto { color: var(--text-soft); }
   .barra-riga { margin-bottom: 0.9rem; }
-  .barra-testa { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem; color: #495057; }
+  .barra-testa { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem; color: var(--text-soft); }
   .barra-importo { font-weight: 600; }
   .barra-track { background-color: #e9ecef; border-radius: 999px; height: 12px; overflow: hidden; }
-  .barra-fill { background-color: #0d6efd; height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+  .barra-fill { background-color: var(--accent); height: 100%; border-radius: 999px; transition: width 0.3s ease; }
   `,
 })
 export class RiepilogoComponent {

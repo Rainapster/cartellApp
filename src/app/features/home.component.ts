@@ -23,56 +23,44 @@ import { Router } from '@angular/router';
     </div>
   `,
   styles: `
-  /* Stile per il titolo */
 .title {
-  font-size: 2.5rem;
-  font-weight: bold;
+  font-size: 1.9rem;
+  font-weight: 600;
   text-align: center;
-  color: #0d6efd; /* Blu primario */
-  margin-bottom: 1rem;
+  color: var(--text);
+  margin: 2rem 0 0.25rem;
 }
-
-/* Stile per il sottotitolo */
 .subtitle {
-  font-size: 1.5rem;
+  font-size: 1.05rem;
   text-align: center;
-  color: #495057; /* Grigio scuro */
+  color: var(--text-soft);
   margin-bottom: 2rem;
 }
-
-/* Contenitore per i pulsanti */
 .button-container {
   display: flex;
   justify-content: center;
   gap: 1rem;
   margin-bottom: 2rem;
 }
-
-/* Stile uniforme per i pulsanti */
 .btn {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: bold;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
   border: none;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition: background-color 0.15s ease;
 }
-
-
 .preventivo-btn {
-  background-color: #0d6efd; 
+  background-color: var(--accent);
   color: #fff;
 }
-
 .preventivo-btn:hover {
-  background-color: #0b5ed7;
-  transform: translateY(-2px);
+  background-color: var(--accent-strong);
 }
-
 .cartella-container {
   margin: 2rem auto;
-  max-width: 800px;
+  max-width: 820px;
 }
   `,
 })

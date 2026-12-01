@@ -177,26 +177,26 @@ Tavolo; 2; 120"></textarea>
   `,
   styles: `
   .inv-container { max-width: 900px; margin: 2rem auto; padding: 1rem; }
-  h1 { text-align: center; color: #0d6efd; margin-bottom: 1.5rem; }
+  h1 { text-align: center; color: var(--text); margin-bottom: 1.5rem; }
   .card {
-    background: #fff;
-    border-radius: 0.75rem;
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
     padding: 1.5rem;
     margin-bottom: 2rem;
   }
-  .card h3 { color: #495057; margin-bottom: 1rem; }
-  label { display: block; font-weight: 500; color: #495057; margin-bottom: 0.25rem; font-size: 0.9rem; }
+  .card h3 { color: var(--text-soft); margin-bottom: 1rem; }
+  label { display: block; font-weight: 500; color: var(--text-soft); margin-bottom: 0.25rem; font-size: 0.9rem; }
   input, textarea {
-    border: 1px solid #ced4da;
-    border-radius: 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     padding: 0.4rem 0.6rem;
     width: 100%;
   }
   input:focus, textarea:focus {
     outline: none;
-    border-color: #0d6efd;
-    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
   .meta { display: flex; gap: 1rem; margin-bottom: 1rem; }
@@ -212,32 +212,32 @@ Tavolo; 2; 120"></textarea>
   }
   .riga.intestazione {
     font-size: 0.8rem;
-    color: #6c757d;
+    color: var(--text-soft);
     font-weight: 600;
   }
-  .riga-tot { text-align: right; font-weight: 600; color: #495057; }
+  .riga-tot { text-align: right; font-weight: 600; color: var(--text-soft); }
 
   button {
     border: none;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-sm);
     padding: 0.45rem 0.9rem;
     cursor: pointer;
     font-weight: 500;
   }
-  .primary { background: #198754; color: #fff; }
-  .primary:hover { background: rgb(23, 122, 76); }
-  .ghost { background: #e9ecef; color: #495057; }
+  .primary { background: var(--success); color: #fff; }
+  .primary:hover { background: #126b31; }
+  .ghost { background: #e9ecef; color: var(--text-soft); }
   .ghost:hover { background: #dde1e5; }
   .azioni-righe { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
   .file-btn { display: inline-block; }
-  .remove { background: #c42e29; color: #fff; }
-  .remove:hover { background: #842029; }
+  .remove { background: var(--danger); color: #fff; }
+  .remove:hover { background: var(--danger-strong); }
   .remove:disabled { background: #e9a5a2; cursor: not-allowed; }
 
   .incolla { margin: 0.5rem 0 1rem; }
-  .incolla summary { cursor: pointer; color: #0d6efd; }
+  .incolla summary { cursor: pointer; color: var(--accent); }
   .incolla textarea { margin: 0.5rem 0; font-family: monospace; }
-  .hint { color: #6c757d; font-size: 0.85rem; }
+  .hint { color: var(--text-soft); font-size: 0.85rem; }
   code { background: #f1f3f5; padding: 0 0.25rem; border-radius: 3px; }
 
   .riepilogo-acquisto {
@@ -252,22 +252,22 @@ Tavolo; 2; 120"></textarea>
     font-size: 1.1rem;
   }
   .riepilogo-acquisto .totali { display: flex; flex-direction: column; gap: 0.3rem; }
-  .riepilogo-acquisto .totali > span { font-size: 0.95rem; color: #495057; }
+  .riepilogo-acquisto .totali > span { font-size: 0.95rem; color: var(--text-soft); }
   .spesa-riga { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
   .spesa-riga label { margin: 0; }
   .iva-input { width: 70px; }
-  .spesa-riga strong { color: #198754; }
+  .spesa-riga strong { color: var(--success); }
 
   .inv-testa { display: flex; justify-content: space-between; align-items: baseline; }
-  .valore { font-weight: 600; color: #198754; }
+  .valore { font-weight: 600; color: var(--success); }
 
   .ricarico-default {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     flex-wrap: wrap;
-    background: #f8f9fa;
-    border-radius: 0.375rem;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
     padding: 0.6rem 0.8rem;
     margin: 0.75rem 0 1rem;
   }
@@ -280,7 +280,7 @@ Tavolo; 2; 120"></textarea>
     gap: 0.5rem;
     margin-bottom: 1rem;
     font-weight: 500;
-    color: #495057;
+    color: var(--text-soft);
     cursor: pointer;
   }
   .iva-toggle input { width: auto; }
@@ -290,12 +290,12 @@ Tavolo; 2; 120"></textarea>
   .tabella-scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
   th, td { padding: 0.4rem; text-align: left; border-bottom: 1px solid #f1f3f5; white-space: nowrap; }
-  th { font-size: 0.85rem; color: #6c757d; }
+  th { font-size: 0.85rem; color: var(--text-soft); }
   td input.q { max-width: 110px; }
   td input.ric { max-width: 80px; }
-  .prezzo-vendita { font-weight: 600; color: #0d6efd; }
+  .prezzo-vendita { font-weight: 600; color: var(--accent); }
   tr.esaurito { background: #fff5f5; }
-  tr.esaurito td:first-child { color: #c42e29; }
+  tr.esaurito td:first-child { color: var(--danger); }
   `,
 })
 export class InventarioComponent {

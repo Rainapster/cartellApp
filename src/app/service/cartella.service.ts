@@ -22,7 +22,7 @@ export class CartellaService {
 
   // I dati vengono caricati dal file al login, qui non serve più fare nulla
   loadCartelleClienti() {}
-  addNewClient(isPreventivo = false) {
+  addNewClient(isPreventivo = false): Cartella {
     const newClient: Cartella = {
       nome: '',
       cognome: '',
@@ -35,6 +35,7 @@ export class CartellaService {
       isPreventivo,
     };
     this.cartelle.push(newClient);
+    return newClient;
   }
 
   // Un numero cliente può appartenere a una sola cartella (i preventivi non contano)

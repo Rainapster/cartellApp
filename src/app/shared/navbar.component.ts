@@ -8,55 +8,57 @@ import { StorageService } from '../service/storage';
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive],
   template: `
-    <nav class="navbar navbar-light bg-light">
-      <div class="d-flex align-items-center">
-        <img src="logo.png" width="100" height="100" alt="Logo" />
+    <nav class="appbar">
+      <img class="logo" src="logo.png" width="40" height="40" alt="CartellApp" />
+      <div class="links">
+        <a routerLink="/home" routerLinkActive="active">Home</a>
+        <a routerLink="/preventivi" routerLinkActive="active">Preventivi</a>
+        <a routerLink="/riepilogo" routerLinkActive="active">Statistiche</a>
+        <a routerLink="/spese" routerLinkActive="active">Spese</a>
+        <a routerLink="/magazzino" routerLinkActive="active">Magazzino</a>
       </div>
-
-      <a class="nav-link me-1" routerLink="/home" routerLinkActive="active"
-        >Home</a
-      >
-      <a class="nav-link me-1" routerLink="/preventivi" routerLinkActive="active"
-        >Preventivi</a
-      >
-      <a class="nav-link me-1" routerLink="/riepilogo" routerLinkActive="active"
-        >Statistiche</a
-      >
-      <a class="nav-link me-1" routerLink="/spese" routerLinkActive="active"
-        >Spese</a
-      >
-      <a class="nav-link me-1" routerLink="/magazzino" routerLinkActive="active"
-        >Magazzino</a
-      >
-      <button class="btn logout-btn" (click)="logout()">Logout</button>
+      <button class="logout-btn" (click)="logout()">Logout</button>
     </nav>
   `,
   styles: `
-  .navbar {
-  padding: 1rem;
-}
-.navbar-brand img {
-  margin-right: 0.5rem;
-}
-.btn {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: bold;
-  border: none;
-  border-radius: 0.375rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.logout-btn {
-  background-color: #dc3545; 
-  color: #fff;
-}
-
-.logout-btn:hover {
-  background-color: #c82333;
-  transform: translateY(-2px);
-}
+  .appbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1.25rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-wrap: wrap;
+  }
+  .logo { border-radius: 8px; flex-shrink: 0; }
+  .links {
+    display: flex;
+    gap: 0.25rem;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+  .links a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .links a:hover { background: var(--surface-2); color: var(--text); }
+  .links a.active { color: var(--accent); background: var(--accent-soft); }
+  .logout-btn {
+    padding: 0.45rem 1rem;
+    font-weight: 500;
+    color: var(--danger);
+    background: var(--danger-soft);
+    transition: background 0.15s ease;
+  }
+  .logout-btn:hover { background: #f9dada; }
 `,
 })
 export class NavbarComponent {
